@@ -1,0 +1,35 @@
+.activity-list-container {
+  padding: 20px;
+
+  .page-title {
+    font-weight: 600;
+    font-size: 22px;
+    color: #1e40af;
+    margin-bottom: 24px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .activity-table {
+    background: #fff;
+
+    th {
+      background-color: #1e40af;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+    }
+
+    td {
+      text-align: center;
+    }
+  }
+}

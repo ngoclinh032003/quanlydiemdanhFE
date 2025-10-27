@@ -1,0 +1,27 @@
+.side-nav * {
+    margin: 0 !important;
+    padding-top: 0 !important;
+}
+
+
+/* Khi theme là dark */
+.ant-menu-dark {
+
+    .ant-menu-item-selected,
+    .ant-menu-submenu-selected {
+        background-color: #2c8be4 !important; // giữ màu nền bạn muốn (xanh dương)
+        color: #ffffff !important; // chữ trắng để tương phản
+
+        a {
+            color: #ffffff !important; // đảm bảo link trắng
+        }
+
+        .ant-menu-title-content {
+            color: #ffffff !important; // ng-zorro đôi khi bọc text trong thẻ này
+        }
+
+        svg {
+            fill: #ffffff !important; // nếu có icon SVG (đảm bảo icon cũng trắng)
+        }
+    }
+}

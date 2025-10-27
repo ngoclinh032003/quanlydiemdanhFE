@@ -1,0 +1,108 @@
+<div class="admin-attendance p-4">
+  <h2 class="page-title">🎯 Quản lý Điểm danh</h2>
+
+  <!-- 🔹 Bộ lọc -->
+  <form nz-form [formGroup]="filterForm" class="filter-bar">
+    <div class="filter-container">
+      <!-- Lọc theo hoạt động -->
+      <div class="filter-item">
+        <label class="filter-label">Hoạt động</label>
+        <nz-select formControlName="activityId" nzPlaceHolder="Chọn hoạt động..." nzShowSearch nzAllowClear
+          [nzLoading]="isActivityLoading" style="width: 320px">
+          <nz-option *ngFor="let activity of activities" [nzLabel]="activity.title"
+            [nzValue]="activity.activityId"></nz-option>
+        </nz-select>
+      </div>
+
+      <!-- Tìm theo username -->
+      <div class="filter-item">
+        <label class="filter-label">Username</label>
+        <input nz-input formControlName="username" placeholder="Nhập username sinh viên..." style="width: 180px" />
+      </div>
+
+      <!-- 🔹 Bộ lọc trạng thái -->
+      <div class="filter-item">
+        <label class="filter-label">Trạng thái</label>
+        <nz-select formControlName="status" nzPlaceHolder="Chọn trạng thái..." nzAllowClear style="width: 180px">
+          <nz-option nzValue="PRESENT" nzLabel="Có mặt"></nz-option>
+          <nz-option nzValue="LATE" nzLabel="Muộn"></nz-option>
+          <nz-option nzValue="ABSENT" nzLabel="Vắng"></nz-option>
+        </nz-select>
+      </div>
+
+      <!-- 🔹 Bộ lọc phương thức -->
+      <div class="filter-item">
+        <label class="filter-label">Phương thức</label>
+        <nz-select formControlName="method" nzPlaceHolder="Chọn phương thức..." nzAllowClear style="width: 180px">
+          <nz-option nzValue="QR" nzLabel="QR"></nz-option>
+          <nz-option nzValue="FACE" nzLabel="Khuôn mặt"></nz-option>
+          <nz-option nzValue="MANUAL" nzLabel="Thủ công"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="filter-actions">
+        <button nz-button nzType="primary" (click)="onSearch()" [disabled]="isLoading">
+          🔍 Tìm kiếm
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="hint-text">
+    Bạn có thể tìm kiếm theo <strong>hoạt động</strong> hoặc <strong>username</strong>.
+  </div>
+
+  <!-- 🔹 Bảng danh sách -->
+  <!-- 🔹 Bảng danh sách -->
+  <nz-table [nzData]="attendances" [nzLoading]="isLoading" nzBordered [nzFrontPagination]="false"
+    class="attendance-table">
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>User name</th>
+        <th>Trạng thái</th>
+        <th>Phương thức</th>
+        <th>Thời gian</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of attendances; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ item.userName }}</td>
+        <td>
+          <nz-tag [nzColor]="colorForStatus(item.status)">
+            {{ labelForStatus(item.status) }}
+          </nz-tag>
+        </td>
+        <td>{{ item.method }}</td>
+        <td>{{ item.attendanceTime | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td class="text-center">
+          <button nz-button nzType="link" (click)="openEditModal(item)">Sửa</button>
+          <button nz-button nzType="link" nzDanger (click)="deleteAttendance(item)">Xoá</button>
+        </td>
+      </tr>
+      <tr *ngIf="!attendances.length && !isLoading">
+        <td colspan="7" class="text-center">Không có dữ liệu điểm danh.</td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+</div>
+
+<!-- 🟩 Modal chỉnh sửa trạng thái -->
+<nz-modal [(nzVisible)]="isEditModalVisible" nzTitle="Cập nhật trạng thái điểm danh"
+  (nzOnCancel)="isEditModalVisible = false" (nzOnOk)="updateAttendanceStatus()">
+  <ng-container *nzModalContent>
+    <div *ngIf="editingItem">
+      <p><strong>Sinh viên:</strong> {{ editingItem.userName }}</p>
+
+      <label><strong>Trạng thái:</strong></label>
+      <nz-select [(ngModel)]="editingItem.status" style="width: 100%">
+        <nz-option nzValue="PRESENT" nzLabel="Có mặt"></nz-option>
+        <nz-option nzValue="LATE" nzLabel="Muộn"></nz-option>
+        <nz-option nzValue="ABSENT" nzLabel="Vắng"></nz-option>
+      </nz-select>
+    </div>
+  </ng-container>
+</nz-modal>

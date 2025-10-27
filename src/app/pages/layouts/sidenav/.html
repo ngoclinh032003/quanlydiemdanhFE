@@ -1,0 +1,30 @@
+<div class="side-nav-scroll-container">
+  <!-- Logo full khi sidebar mở -->
+  <div class="logo" *ngIf="!isFolded">
+    <img src="assets/images/logo/logo-calender.png" alt="Logo" />
+    <span class="logo-text" [ngClass]="{ 'dark-text': !isSideNavDark }">StoxMate</span>
+  </div>
+
+  <!-- Logo thu gọn khi sidebar gập -->
+  <div class="logo logo-collapsed" *ngIf="isFolded">
+    <img src="assets/images/logo/logo-icon.png" alt="Logo Icon" />
+  </div>
+
+  <!-- Menu -->
+  <ul nz-menu [nzTheme]="isSideNavDark ? 'dark' : 'light'" nzMode="inline"
+    class="ant-menu ant-menu-root ant-menu-inline side-nav-menu" [ngClass]="{ 'ant-menu-inline-collapsed': isFolded }">
+    <ng-container *ngFor="let menuItem of menuItems">
+      <li nz-submenu *ngIf="menuItem.isParent === '1'" [nzTitle]="menuItem.title" [nzIcon]="menuItem.icon">
+        <ul *ngFor="let subItem of menuItem.subRoute">
+          <li nz-menu-item nzMatchRouter>
+            <a [routerLink]="subItem.path">{{ subItem.title }}</a>
+          </li>
+        </ul>
+      </li>
+
+      <li nzOpen nz-menu-item nzMatchRouter nzSelected="selected" *ngIf="menuItem.isParent === '0'">
+        <a [routerLink]="menuItem.path">{{ menuItem.title }}</a>
+      </li>
+    </ng-container>
+  </ul>
+</div>

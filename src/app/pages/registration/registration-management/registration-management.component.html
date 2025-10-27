@@ -1,0 +1,94 @@
+<div class="registration-container">
+  <h2 class="page-title">🎯 Quản lý Đăng ký</h2>
+
+  <nz-table
+    class="registration-table"
+    [nzData]="registrations"
+    [nzLoading]="isLoading"
+    nzBordered
+  >
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Hoạt động</th>
+        <th>Người dùng</th>
+        <th>Trạng thái</th>
+        <th>Ngày đăng ký</th>
+        <th class="text-center">Hành động</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of registrations; let i = index">
+        <td>{{ i + 1 + (pageIndex - 1) * pageSize }}</td>
+        <td>{{ item.activityTitle }}</td>
+        <td>{{ item.userName }}</td>
+        <td>
+          <nz-tag
+            [nzColor]="
+              item.status === 'APPROVED'
+                ? 'green'
+                : item.status === 'REJECTED'
+                ? 'red'
+                : 'orange'
+            "
+          >
+            {{
+              item.status === 'APPROVED'
+                ? 'Đã duyệt'
+                : item.status === 'REJECTED'
+                ? 'Từ chối'
+                : 'Chờ duyệt'
+            }}
+          </nz-tag>
+        </td>
+        <td>{{ item.registeredAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td class="text-center actions" *ngIf="isAdmin">
+          <button
+            nz-button
+            nzType="primary"
+            nzShape="round"
+            class="btn-approve"
+            (click)="confirmAction('APPROVED', item)"
+            [disabled]="item.status === 'APPROVED'"
+          >
+            Duyệt
+          </button>
+
+          <button
+            nz-button
+            nzType="default"
+            nzShape="round"
+            class="btn-reject"
+            (click)="confirmAction('REJECTED', item)"
+            [disabled]="item.status === 'REJECTED'"
+          >
+            Từ chối
+          </button>
+
+          <button
+            nz-button
+            nzType="default"
+            nzShape="round"
+            nzDanger
+            class="btn-delete"
+            (click)="confirmAction('DELETE', item)"
+          >
+            Xoá
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <!-- 🔹 Phân trang -->
+  <nz-pagination
+    class="pagination"
+    [nzPageIndex]="pageIndex"
+    [nzPageSize]="pageSize"
+    [nzTotal]="total"
+    (nzPageIndexChange)="onPageChange($event)"
+    nzShowSizeChanger
+    (nzPageSizeChange)="pageSize = $event; onPageChange(1)"
+  ></nz-pagination>
+</div>

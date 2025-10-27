@@ -1,0 +1,115 @@
+// Khoảng cách giữa các nút
+// Khoảng cách giữa các nút
+.ml-2 {
+  margin-left: 8px;
+}
+
+// Style cho nút điểm danh QR
+button.qr-checkin-btn {
+  background-color: #fa8c16; // màu cam nổi bật
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  transition: all 0.3s;
+
+  &:hover:not(:disabled) {
+    background-color: #ffa940; // hover sáng hơn
+  }
+
+  &:disabled {
+    background-color: #d9d9d9;
+    color: #8c8c8c;
+    cursor: not-allowed;
+  }
+}
+
+
+.admin-attendance {
+  padding: 24px;
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .filter-bar {
+    margin-bottom: 16px;
+
+    .filter-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+
+      .filter-item {
+        display: flex;
+        flex-direction: column;
+
+        .filter-label {
+          font-weight: 500;
+          margin-bottom: 4px;
+        }
+      }
+
+      .filter-actions {
+        display: flex;
+        align-items: center;
+
+        button {
+          margin-top: 22px; // căn chỉnh với input/select
+        }
+      }
+    }
+  }
+
+  .hint-text {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+  .activity-table,
+  .attendance-table {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+
+    ::ng-deep .ant-table-thead>tr>th {
+      background-color: #fafafa;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    ::ng-deep .ant-table-tbody>tr>td {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    ::ng-deep nz-tag {
+      font-weight: 500;
+      text-transform: uppercase;
+      padding: 0 8px;
+      border-radius: 4px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+  }
+
+
+  // Responsive
+  @media (max-width: 768px) {
+    .filter-container {
+      flex-direction: column;
+      gap: 12px;
+
+      .filter-actions {
+        button {
+          margin-top: 0;
+        }
+      }
+    }
+  }
+}

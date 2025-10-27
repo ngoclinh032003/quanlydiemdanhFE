@@ -1,0 +1,114 @@
+.registration-container {
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  .page-title {
+    font-weight: 600;
+    font-size: 22px;
+    color: #1e40af;
+    margin-bottom: 24px;
+  }
+}
+
+.registration-table {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+
+    th {
+      background-color: #1e40af;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+    }
+
+  td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 8px 12px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    button {
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-approve {
+      background-color: #52c41a;
+      border-color: #52c41a;
+      color: #fff;
+
+      &:hover {
+        background-color: #389e0d;
+        border-color: #389e0d;
+      }
+
+      &:disabled {
+        background-color: #b7eb8f;
+        border-color: #b7eb8f;
+        color: #fff;
+      }
+    }
+
+    .btn-reject {
+      background-color: #fa8c16;
+      border-color: #fa8c16;
+      color: #fff;
+
+      &:hover {
+        background-color: #d46b08;
+        border-color: #d46b08;
+      }
+
+      &:disabled {
+        background-color: #ffd591;
+        border-color: #ffd591;
+        color: #fff;
+      }
+    }
+
+    .btn-delete {
+      background-color: #ff4d4f;
+      border-color: #ff4d4f;
+      color: #fff;
+
+      &:hover {
+        background-color: #cf1322;
+        border-color: #cf1322;
+      }
+    }
+  }
+}
+
+nz-tag {
+  text-transform: capitalize;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.pagination {
+  margin-top: 16px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pagination {
+    text-align: center;
+  }
+}

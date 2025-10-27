@@ -1,0 +1,62 @@
+<nz-card style="margin-bottom: 16px;">
+  <div nz-row nzGutter="16" nzAlign="middle">
+    <div nz-col>
+      <nz-range-picker [(ngModel)]="dateRange" [nzFormat]="'yyyy-MM-dd'"></nz-range-picker>
+    </div>
+    <div nz-col>
+      <nz-input-number [(ngModel)]="limit" [nzMin]="1" [nzStep]="1"></nz-input-number>
+    </div>
+    <div nz-col>
+      <button nz-button nzType="primary" (click)="fetchSummary()">Lọc báo cáo</button>
+    </div>
+    <div nz-col class="download-buttons">
+      <button nz-button class="pdf-btn" (click)="download('pdf')">
+        <i nz-icon nzType="file-pdf" nzTheme="outline"></i>
+        Tải PDF
+      </button>
+      <button nz-button class="excel-btn" (click)="download('excel')">
+        <i nz-icon nzType="file-excel" nzTheme="outline"></i>
+        Tải Excel
+      </button>
+    </div>
+  </div>
+</nz-card>
+
+<nz-card *ngIf="summary">
+  <p>Thời gian: {{ summary.startDate }} - {{ summary.endDate }}</p>
+  <p>Tổng số hoạt động: {{ summary.totalActivities }}</p>
+  <p>Tổng số người tham gia: {{ summary.totalParticipants }}</p>
+  <p>Điểm danh: {{ summary.presentCount }}</p>
+  <p>Vắng: {{ summary.absentCount }}</p>
+  <p>Đi trễ: {{ summary.lateCount }}</p>
+
+  <nz-table #activityTable [nzBordered]="true" [nzBordered]="true" [nzData]="summary.topActivities" [nzBordered]="true">
+    <thead>
+      <tr>
+        <th>Tên hoạt động</th>
+        <th>Số lượng tham gia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of summary.topActivities">
+        <td>{{ item.activityTitle }}</td>
+        <td>{{ item.participantCount }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <nz-table #studentTable [nzBordered]="true" [nzData]="summary.topStudents" style="margin-top: 16px;">
+    <thead>
+      <tr>
+        <th>Tên sinh viên</th>
+        <th>Số lần tham gia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of summary.topStudents">
+        <td>{{ item.studentName }}</td>
+        <td>{{ item.attendedActivities }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

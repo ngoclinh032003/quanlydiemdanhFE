@@ -1,0 +1,93 @@
+<div class="content-section" [hidden]="hideTableRoleResult">
+  <nz-card [nzTitle]="'Create New Role'" [nzBordered]="false">
+    <div nz-row [nzGutter]="24">
+      <div nz-col [nzSpan]="6" class="search-area">
+        <button nz-button [nzType]="'primary'" (click)="doAddRole(tplTitleAdd, tplContentAdd, tplFooterAdd)">Add Role
+        </button>
+      </div>
+    </div>
+  </nz-card>
+  &nbsp;
+  <nz-card nzTitle="Total of role in system: {{ getLength(listOfData) }}">
+    <nz-table #filterTable nzBordered [nzData]="listOfData" [nzLoading]="loading" nzFrontPagination="false">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th nzColumnKey="roleName" [nzSortFn]="true" [nzSortOrder]="null" [nzSortFn]="sortFn"
+            [nzSortDirections]="sortDirections" nzShowFilter [nzFilterMultiple]="false" [nzFilters]="listOfFilter"
+            [nzFilterFn]="filterFn">Role Name
+          </th>
+          <th nzColumnKey="status">Status</th>
+          <th nzColumnKey="status">Created By</th>
+          <th nzColumnKey="status">Created On</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of filterTable.data; index as i">
+          <td>{{ 1 + i}}</td>
+          <td>{{ data.roleName }}</td>
+          <td>{{ data.active === "1" ? "Activate" : "Deactivate" }}</td>
+          <td>{{ data.createdBy }}</td>
+          <td>{{ data.createdOn | date:'yyyy-MM-dd : HH:mm:SS' }}</td>
+          <td>
+            <button nz-button nzType="default"
+              (click)="onEditRole(data , tplTitleAdd, tplContentAdd, tplFooterAdd)">Edit
+            </button>
+            <!--          <button nz-button nzType="default" [hidden]="data.active === '0'"-->
+            <!--                  (click)="onChangeStatus(data.id, 'deactivate-role')">Deactivate-->
+            <!--          </button>-->
+            <!--          <button nz-button nzType="primary" [hidden]="data.active === '1'"-->
+            <!--                  (click)="onChangeStatus(data.id, 'activate-role')">Activate-->
+            <!--          </button>-->
+            <button nz-button nzType="primary" (click)="onRemoveRole(data.id , data.roleName)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</div>
+
+
+<ng-template #tplTitleAdd>{{titleRole}}</ng-template>
+<ng-template #tplContentAdd let-params let-ref="modalRef">
+  <div class="content-section">
+    <nz-card>
+      <form nz-form [nzLayout]="'vertical'" [formGroup]="addForm">
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="24">
+            <nz-form-item>
+              <nz-form-label>Role Name:</nz-form-label>
+              <nz-form-control>
+                <input nz-input placeholder=" Enter name of role ..." formControlName="roleName"
+                  [(ngModel)]="roleName" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label>List Menu:</nz-form-label>
+              <nz-form-control>
+                <nz-select nzMode="multiple" nzPlaceHolder="Please select menu to add to role"
+                  formControlName="listMenuRole" [(ngModel)]="listOfSelectedValue" [nzOptions]="listOfOption">
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+          </div>
+        </div>
+        <div nz-row>
+          <div nz-col [nzSpan]="24" class="search-area">
+            <button nz-button [nzType]="'primary'" [hidden]="titleRole.includes('Edit')" (click)="doConfirmAddRole(ref)"
+              [disabled]="!addForm.valid">Add
+            </button>
+            <button nz-button [nzType]="'primary'" [hidden]="titleRole.includes('Add')" (click)="doConfirmEditRole(ref)"
+              [disabled]="!addForm.valid">Edit Role
+            </button>
+            <button nz-button (click)="doCancel(ref)">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </nz-card>
+  </div>
+</ng-template>
+<ng-template #tplFooterAdd let-ref="modalRef"></ng-template>

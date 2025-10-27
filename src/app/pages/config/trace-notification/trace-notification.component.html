@@ -1,0 +1,98 @@
+<div class="content-section">
+    <nz-card [nzTitle]="'Notification Management'" [nzBordered]="false">
+      <form
+        nz-form
+        [nzLayout]="'vertical'"
+        [formGroup]="searchForm"
+        (ngSubmit)="doSearch()"
+      >
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="6">
+            <nz-form-item>
+              <nz-form-label nzRequired>From date</nz-form-label>
+              <nz-form-control>
+                <nz-date-picker
+                  (ngModelChange)="onChangeDateFrom($event)"
+                  [nzDisabledDate]="disabledStartDate"
+                  nzFormat="dd-MM-yyyy"
+                  class="w100"
+                  formControlName="fromDate"
+                ></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+  
+          <div nz-col [nzSpan]="6">
+            <nz-form-item>
+              <nz-form-label nzRequired>To date</nz-form-label>
+              <nz-form-control>
+                <nz-date-picker
+                  [nzDisabledDate]="disabledEndDate"
+                  nzFormat="dd-MM-yyyy"
+                  class="w100"
+                  formControlName="toDate"
+                ></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row>
+          <div nz-col [nzSpan]="24" class="search-area">
+            <button
+              nz-button
+              [nzType]="'primary'"
+              type="submit"
+              [disabled]="!searchForm.valid"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+      </form>
+    </nz-card>
+  
+    <nz-card
+      nzTitle="Total of result : {{ getLength(listOfTransaction) }}"
+      [hidden]="listOfTransaction == null || listOfTransaction.length == 0"
+    >
+      <nz-table
+        #dataTable
+        nzShowSizeChanger
+        [nzData]="listOfTransaction"
+        [nzFrontPagination]="false"
+        [nzLoading]="loading"
+        [nzTotal]="total"
+        (nzPageIndexChange)="onPageIndexChange($event)"
+      >
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Job name</th>
+            <th>Start datetime</th>
+            <th>End datetime</th>
+            <th>Status</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of dataTable.data; index as i">
+            <td>
+              {{
+                this.pageIndex - 1 == 0
+                  ? i + 1
+                  : 1 + i + (this.pageIndex - 1) * this.pageSize
+              }}
+            </td>
+            <td>{{ data.name }}</td>
+            <td>{{ data.startDT | date: "yyyy-MM-dd hh:mm:ss" }}</td>
+            <td>{{ data.endDT | date: "yyyy-MM-dd hh:mm:ss" }}</td>
+            <td>
+              {{ data.status === "00" ? "OPEN" : "CLOSE" }}
+            </td>
+            <td>{{ data.note }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </div>
+  

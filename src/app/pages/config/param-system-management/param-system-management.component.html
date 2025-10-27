@@ -1,0 +1,122 @@
+<div class="content-section">
+  <nz-card [nzTitle]="'Quản Lý Tham Số Mật Khẩu Hệ Thống'" [nzBordered]="false">
+    <nz-table #dataTable nzBordered [nzLoading]="loading" [nzData]="listOfData" nzTableLayout="fixed">
+      <thead>
+        <tr>
+          <th>Mã Tham số</th>
+          <th>Giá trị</th>
+          <th>Mô tả</th>
+          <th>Cho phép điều chỉnh</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of dataTable.data">
+          <td>{{ data.configCode }}</td>
+          <td *ngIf="data.dataType !== '3'">{{ data.value }}</td>
+          <td *ngIf="data.dataType === '3'">
+            {{ data.value === "0" ? "Include" : "Not include" }}
+          </td>
+          <td>{{ data.description }}</td>
+          <td>{{ data.isEdit === "0" ? "Có" : "Không" }}</td>
+          <td>
+            <button nz-button nzType="primary"
+              (click)="onEditParam(data, tplTitleAdd, tplContentAdd, tplFooterAdd)">
+              Edit
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</div>
+
+<!-- Template modal title -->
+<ng-template #tplTitleAdd>
+  {{ titleParam }}
+</ng-template>
+
+<!-- Template modal content -->
+<ng-template #tplContentAdd let-params let-ref="modalRef">
+  <div class="content-section">
+    <nz-card>
+      <form nz-form [nzLayout]="'vertical'" [formGroup]="editForm">
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item nzRequired>
+              <nz-form-label>Giá trị</nz-form-label>
+              <nz-form-control *ngIf="dataType !== '3'">
+                <nz-input-group>
+                  <input
+                    nz-input
+                    type="text"
+                    placeholder="Nhập giá trị cho tham số..."
+                    [readOnly]="isDisableEdit"
+                    formControlName="value"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+
+              <nz-form-control *ngIf="dataType === '3'">
+                <nz-select formControlName="value" [nzDisabled]="isDisableEdit">
+                  <nz-option nzLabel="Bao gồm" nzValue="0"></nz-option>
+                  <nz-option nzLabel="Không bao gồm" nzValue="1"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item nzRequired>
+              <nz-form-label>Mô tả</nz-form-label>
+              <nz-form-control>
+                <nz-input-group>
+                  <input
+                    nz-input
+                    type="text"
+                    placeholder="Nhập mô tả cho tham số..."
+                    [readOnly]="isDisableEdit"
+                    formControlName="description"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item>
+              <nz-form-label>Cho phép chỉnh sửa</nz-form-label>
+              <nz-form-control>
+                <nz-radio-group formControlName="isEdit">
+                  <label nz-radio nzValue="0">Cho phép chỉnh sửa</label>
+                  <label nz-radio nzValue="1">Không cho phép chỉnh sửa</label>
+                </nz-radio-group>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div nz-row>
+          <div nz-col [nzSpan]="24" class="search-area">
+            <button
+              nz-button
+              nzType="primary"
+              (click)="doConfirmEditParam(ref, paramId, dataType)"
+              [disabled]="!editForm.valid"
+            >
+              Update
+            </button>
+            <button nz-button (click)="doCancel(ref)">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </nz-card>
+  </div>
+</ng-template>
+
+<!-- Template modal footer (empty, but required by modal config) -->
+<ng-template #tplFooterAdd let-ref="modalRef"></ng-template>

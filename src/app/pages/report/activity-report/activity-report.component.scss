@@ -1,0 +1,103 @@
+/* activity-report.component.scss */
+
+/* ====== Button Download Section ====== */
+
+.download-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Khoảng cách đều giữa các nút */
+
+  button {
+    min-width: 120px;
+    height: 36px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+  }
+
+  /* Nút tải PDF – màu đỏ */
+  .pdf-btn {
+    background-color: #ff4d4f;
+    color: #fff;
+    border: none;
+
+    &:hover {
+      background-color: #d9363e;
+      box-shadow: 0 2px 8px rgba(255, 77, 79, 0.4);
+    }
+  }
+
+  /* Nút tải Excel – màu xanh lá */
+  .excel-btn {
+    background-color: #52c41a;
+    color: #fff;
+    border: none;
+
+    &:hover {
+      background-color: #389e0d;
+      box-shadow: 0 2px 8px rgba(82, 196, 26, 0.4);
+    }
+  }
+}
+
+
+/* Khoảng cách chung */
+:host {
+  display: block;
+  padding: 24px;
+  background-color: #f5f5f5;
+}
+
+/* Card filter */
+nz-card:first-child {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+/* Row filter các control */
+nz-card:first-child nz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  nz-col {
+    margin-right: 16px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Table Card */
+nz-card:last-child {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+/* Table headers đẹp hơn */
+nz-table {
+  th {
+    background-color: #fafafa;
+    font-weight: 600;
+  }
+  td {
+    font-size: 14px;
+  }
+}
+
+/* Button spacing */
+button {
+  margin-right: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nz-card:first-child nz-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nz-col {
+    margin-right: 0;
+  }
+}

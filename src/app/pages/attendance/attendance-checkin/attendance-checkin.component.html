@@ -1,0 +1,91 @@
+<div class="admin-attendance p-4">
+  <h2 class="page-title">📋 Danh sách Điểm danh</h2>
+
+  <!-- 🔹 Bộ lọc hoạt động (nếu cần) -->
+  <form nz-form [formGroup]="filterForm" class="filter-bar">
+    <div class="filter-container">
+      <!-- Chọn hoạt động -->
+      <div class="filter-item">
+        <label class="filter-label">Hoạt động</label>
+        <nz-select formControlName="activityId" nzPlaceHolder="Chọn hoạt động..." nzShowSearch nzAllowClear
+          [nzLoading]="isActivityLoading" style="width: 350px">
+          <nz-option *ngFor="let activity of activities" [nzLabel]="activity.title" [nzValue]="activity.activityId">
+          </nz-option>
+        </nz-select>
+      </div>
+
+      <!-- Nút tìm kiếm -->
+      <div class="filter-actions">
+        <button nz-button nzType="primary" (click)="onSearchActivities()" [disabled]="isActivityLoading">
+          🔍 Tìm kiếm
+        </button>
+
+        <button nz-button nzType="default" class="ml-2" (click)="onRefreshActivities()" [disabled]="isActivityLoading">
+          🔄 Làm mới
+        </button>
+      </div>
+    </div>
+  </form>
+
+
+  <div class="hint-text">
+    Bạn có thể tìm kiếm theo <strong>tên hoạt động</strong>.
+  </div>
+
+  <!-- 🔹 Bảng danh sách hoạt động -->
+  <nz-table [nzData]="activities" [nzBordered]="true" [nzLoading]="isLoading" class="activity-table">
+    <thead>
+      <tr>
+        <th>Hoạt động</th>
+        <th>Thời gian</th>
+        <th>Địa điểm</th>
+        <th>Trạng thái điểm danh</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of activities; let i = index">
+        <td>{{ a.title }}</td>
+        <td>{{ a.startTime | date:'HH:mm' }} - {{ a.endTime | date:'HH:mm' }}</td>
+        <td>{{ a.location }}</td>
+        <td>
+          <nz-tag [nzColor]="a.attendanceStatus === 'NOT_CHECKED_IN' ? 'red' : 'green'">
+            {{ a.attendanceStatus === 'NOT_CHECKED_IN' ? 'Chưa điểm danh' : 'Đã điểm danh' }}
+          </nz-tag>
+        </td>
+        <td class="text-center">
+          <button nz-button nzType="primary" nzSize="small" [disabled]="a.attendanceStatus !== 'NOT_CHECKED_IN'"
+            (click)="checkIn(a.activityId,'MANUAL')">
+            Điểm danh
+          </button>
+
+          <button nz-button nzType="default" nzSize="small" class="ml-2 qr-checkin-btn"
+            [disabled]="a.attendanceStatus && a.attendanceStatus !== 'NOT_CHECKED_IN'" (click)="openQrModal(a)">
+            Điểm danh QR
+          </button>
+
+        </td>
+      </tr>
+
+      <!-- Hiển thị khi không có dữ liệu -->
+      <tr *ngIf="!activities.length && !isLoading">
+        <td colspan="5" class="text-center">Không có dữ liệu hoạt động.</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>
+
+<!-- Modal hiển thị QR -->
+<nz-modal [(nzVisible)]="isQrModalVisible" nzTitle="Scan QR để điểm danh" (nzOnCancel)="isQrModalVisible = false"
+  [nzFooter]="null">
+  <ng-container *nzModalContent>
+    <div *ngIf="qrImageSrc">
+      <img [src]="qrImageSrc" alt="QR code" width="200" height="200" />
+      <p class="mt-2">Hoạt động: {{ selectedActivity?.title }}</p>
+      <!-- Nút thử nghiệm: check-in trực tiếp -->
+      <button nz-button nzType="primary" class="mt-2" (click)="checkIn(selectedActivity.activityId, 'QR')">
+        Check-in bằng QR
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>

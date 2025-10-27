@@ -1,0 +1,54 @@
+<div class="login-page d-flex align-items-center justify-content-center">
+  <div class="login-container d-flex flex-md-row flex-column w-100">
+    
+    <!-- Cột hình minh hoạ -->
+    <div class="illustration d-none d-md-flex align-items-center justify-content-center flex-fill">
+      <img src="assets/images/others/login-2.png" class="illustration-img" alt="Login Illustration" />
+    </div>
+
+    <!-- Cột form đăng nhập -->
+    <div class="login-form-container d-flex align-items-center justify-content-center flex-fill">
+      <nz-card class="login-card p-4 shadow-sm w-100 mx-3" [nzBordered]="false">
+        <div class="text-center mb-4">
+          <img src="assets/images/logo-calender.png" alt="Logo" class="logo-img">
+          <h2 class="mt-3">Chào Mừng Bạn Quay Trở Lại</h2>
+          <p class="text-muted">Vui lòng nhập thông tin tài khoản của bạn để truy cập</p>
+        </div>
+
+        <form nz-form [formGroup]="validateForm" nzLayout="vertical" (ngSubmit)="submitForm()">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="username">Tên người dùng</nz-form-label>
+            <nz-form-control nzErrorTip="Please input your username!">
+              <nz-input-group [nzPrefix]="prefixUser">
+                <input type="text" nz-input formControlName="username" placeholder="Enter your username">
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="position-relative">
+            <nz-form-label nzRequired nzFor="password">Mật khẩu</nz-form-label>
+            <a class="forgot-password-link" [routerLink]="['/reset-password']">Quên mật khẩu?</a>
+            <nz-form-control nzErrorTip="Please input your password!">
+              <nz-input-group [nzPrefix]="prefixLock">
+                <input type="password" nz-input formControlName="password" placeholder="Enter your password">
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-control>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="font-size-13 text-muted">Bạn chưa có tài khoản? <a class="small" [routerLink]="['/registration']"> Đăng ký</a></span>
+                <button nz-button class="login-form-button" [nzType]="'primary'">Đăng Nhập</button>
+            </div>
+            </nz-form-control>
+          </nz-form-item>
+        </form>
+
+        <!-- icon prefix -->
+        <ng-template #prefixUser><i nz-icon nzType="user"></i></ng-template>
+        <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template>
+      </nz-card>
+    </div>
+  </div>
+</div>

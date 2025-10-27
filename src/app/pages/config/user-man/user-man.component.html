@@ -1,0 +1,215 @@
+<nz-spin nzTip="Loading..." [nzSpinning]="isLoading">
+
+  <div class="content-section">
+
+    <nz-card [nzTitle]="'Search & Create New User'" [nzBordered]="false">
+      <form nz-form [nzLayout]="'vertical'" [formGroup]="searchForm" (ngSubmit)="doSearch()">
+        <div nz-row [nzGutter]="16" nzJustify="start">
+          <div nz-col [nzSpan]="6">
+            <nz-form-item>
+              <nz-form-label>User name</nz-form-label>
+              <nz-form-control>
+                <input nz-input placeholder="Enter user name ..." formControlName="username" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col [nzSpan]="6">
+            <nz-form-item>
+              <nz-form-label>Role name</nz-form-label>
+              <nz-form-control>
+                <nz-select nzPlaceHolder="Select a role" [nzLoading]="isLoading" formControlName="roleName"
+                  [(ngModel)]="searchRole">
+                  <nz-option nzLabel="All" nzValue=""></nz-option>
+                  <nz-option *ngFor="let type of listOfRoleOption" [nzValue]="type.roleName" [nzLabel]="type.roleName">
+                  </nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col [nzSpan]="4">
+            <button nz-button nzType="primary" type="submit" style="margin-top: 30px; width: 100%;">Search</button>
+          </div>
+          <div nz-col [nzSpan]="4">
+            <button nz-button nzType="default" type="button" style="margin-top: 30px; width: 100%;"
+              (click)="doAddUser(tplTitleAdd, tplContentAdd, tplFooterAdd)">Create User</button>
+          </div>
+        </div>
+      </form>
+    </nz-card>
+
+    <nz-card nzTitle="Total User : {{ getLength(listOfUserData) }}">
+      <nz-table #dataTable nzBordered [nzFrontPagination]="false" [nzData]="listOfUserData"
+        [hidden]="listOfUserData.length === 0">
+        <thead>
+          <tr>
+            <th nzWidth="4pc">STT</th>
+            <th nzWidth="8pc">User name</th>
+            <th nzAlign="center" nzWidth="6pc" nzShowFilter [nzFilterMultiple]="false" [nzFilters]="listOfFilter"
+              [nzFilterFn]="filterFn" nzColumnKey="roleName">Role Name</th>
+            <th nzWidth="10pc">Created Date</th>
+            <th nzWidth="8pc">Expire Password Date</th>
+            <th nzWidth="5pc">Login Failed Time</th>
+            <th nzWidth="5pc">Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of dataTable.data; index as i">
+            <td>{{ 1 + i }}</td>
+            <td>{{ data.username }}</td>
+            <td>{{ data.roleName }}</td>
+            <td>{{ data.regDt | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+            <td>{{ data.expDt | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+            <td>{{ data.timeLimit }}</td>
+            <td>{{ getAccountStatus(data) }}</td>
+            <td>
+              <button nz-button nzType="primary" (click)="editRole(data, tplTitleEditRole , tplContentEditRole)">Sửa
+                role</button>
+              <button nz-button nzType="primary" (click)="resetPassword(data)">Reset Password</button>
+              <button nz-button nzType="primary" (click)="resetLimitPassword(data)">Reset Limit Password</button>
+              <button *ngIf="data.status === 'O'" nz-button nzType="default"
+                (click)="onChangeStatus(data.username, 'deactivate-user')">Deactivate</button>
+              <button *ngIf="data.status !== 'O'" nz-button nzType="primary"
+                (click)="onChangeStatus(data.username, 'activate-user')">Activate</button>
+              <button nz-button nzType="default" (click)="onRemoveUser(data)">Delete User</button>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </div>
+
+</nz-spin>
+
+<!-- Modal Templates -->
+
+<ng-template #tplFooter let-ref="modalRef"></ng-template>
+<ng-template #tplTitleAdd> ADD USER</ng-template>
+<ng-template #tplContentAdd let-params let-ref="modalRef">
+  <div class="content-section">
+    <nz-card>
+      <form nz-form [nzLayout]="'vertical'" [formGroup]="addForm">
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item>
+              <nz-form-label>User Name</nz-form-label>
+              <nz-form-control>
+                <input nz-input placeholder="Enter name of user ..." formControlName="userName" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item>
+              <nz-form-label>Choose Role</nz-form-label>
+              <nz-form-control>
+                <nz-select nzPlaceHolder="Select a role for user" [nzLoading]="isLoading" formControlName="roleName"
+                  [(ngModel)]="searchRole">
+                  <nz-option *ngFor="let type of listOfRoleOption" [nzValue]="type.roleName"
+                    [nzLabel]="type.roleName"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item nzRequired>
+              <nz-form-label>Password</nz-form-label>
+              <nz-form-control>
+                <nz-input-group>
+                  <input nz-input type="password" placeholder="Enter new password ..." formControlName="addPassword" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item nzRequired>
+              <nz-form-label>Confirm password</nz-form-label>
+              <nz-form-control>
+                <nz-input-group [nzSuffix]="suffixConfirmPass">
+                  <input nz-input type="password" placeholder="Enter confirm password ..."
+                    formControlName="addConfirmPassword" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <!-- Student Code (ẩn nếu là ADMIN) -->
+        <div nz-row [nzGutter]="24" *ngIf="addForm.get('roleName')?.value !== 'ADMIN'">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item>
+              <nz-form-label>Student Code</nz-form-label>
+              <nz-form-control>
+                <input nz-input type="text" placeholder="Enter Student Code ..." formControlName="studentCode" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row>
+          <div nz-col [nzSpan]="24" class="search-area">
+            <button nz-button nzType="primary" (click)="doConfirmAddUser(ref)" [disabled]="!addForm.valid">Add</button>
+            <button nz-button (click)="doCancel(ref)">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </nz-card>
+  </div>
+</ng-template>
+<ng-template #tplFooterAdd let-ref="modalRef"></ng-template>
+
+<!-- Tooltip templates -->
+<ng-template #suffixOldpass><i nz-icon nz-tooltip nzTooltipTitle="Enter old password"
+    nzType="info-circle"></i></ng-template>
+<ng-template #suffixNewPass><i nz-icon nz-tooltip
+    nzTooltipTitle="Password must be between 7 and 20 characters, and contain uppercase, lowercase, numeric, special characters."
+    nzType="info-circle"></i></ng-template>
+<ng-template #suffixConfirmPass><i nz-icon nz-tooltip nzTooltipTitle="Confirm password need match password"
+    nzType="info-circle"></i></ng-template>
+<ng-template #suffixStudentCode><i nz-icon nz-tooltip nzTooltipTitle="Enter studentCode"
+    nzType="info-circle"></i></ng-template>
+<ng-template #prefixTemplateUser><i></i></ng-template>
+
+<!-- Password Modal -->
+<nz-modal [(nzVisible)]="isVisibleModalPassword" nzTitle="Nhập password để kiểm tra"
+  (nzOnCancel)="handleDeleteUserCancel()" (nzOnOk)="handleDeleteUserOk(userDelete)">
+  <ng-container *nzModalContent>
+    <input nz-input type="password" placeholder="Nhập password" [(ngModel)]="password" />
+  </ng-container>
+</nz-modal>
+
+<!-- Reset Password Result Modal -->
+<nz-modal [(nzVisible)]="isVisibleReset" nzTitle="Mật khẩu mới" (nzOnOk)="handleOk()" (nzOnCancel)="handleOk()">
+  <ng-container *nzModalContent>
+    <p>User cần đăng nhập lại để đổi mật khẩu</p>
+    <p>Mật khẩu mặc định mới của là :</p>
+    <h3>{{newPassword}}</h3>
+  </ng-container>
+</nz-modal>
+
+<!-- Edit Role Modal -->
+<ng-template #tplTitleEditRole>Edit Role</ng-template>
+<ng-template #tplContentEditRole let-params let-ref="modalRef">
+  <div class="content-section">
+    <nz-card>
+      <div nz-form [nzLayout]="'vertical'">
+        <div nz-row [nzGutter]="24">
+          <div nz-col [nzSpan]="15">
+            <nz-form-item>
+              <nz-form-label>Choose Role</nz-form-label>
+              <nz-form-control>
+                <nz-select [(ngModel)]="newRole" nzPlaceHolder="Select a role for user" [nzLoading]="isLoading">
+                  <nz-option *ngFor="let type of listOfRoleOption" [nzValue]="type.roleName"
+                    [nzLabel]="type.roleName"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+      </div>
+    </nz-card>
+  </div>
+</ng-template>

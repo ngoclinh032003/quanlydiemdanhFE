@@ -1,0 +1,9 @@
+@use '../../variables' as *;
+@use 'mixins' as *;
+
+.ant-carousel {
+    font-family: $font-family-sans-serif;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    color: $body-color;
+}    

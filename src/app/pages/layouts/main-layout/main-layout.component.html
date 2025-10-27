@@ -1,0 +1,44 @@
+<!-- <nz-layout class="common-layout {{ 'is-' + selectedHeaderColor }}"  [ngClass]="{
+        'is-folded': isFolded,
+        'is-side-nav-dark' : isSideNavDark,
+        'is-expand' : isExpand
+    }">
+  <nz-sider [nzCollapsible]="true" [(nzCollapsed)]="isFolded" [nzTheme]="isSideNavDark ? 'dark' : 'light'"
+    nzBreakpoint="lg" [nzWidth]="250" class="sider-custom">
+    <app-sidenav></app-sidenav>
+  </nz-sider>
+
+  <nz-layout class="right-layout">
+
+    <nz-header class="header">
+      <app-header></app-header>
+    </nz-header>
+
+    <nz-content class="content">
+      <div class="content-inner">
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+
+    <nz-footer class="footer">
+      <app-footer></app-footer>
+    </nz-footer>
+  </nz-layout>
+</nz-layout> -->
+
+<div class="common-layout {{ 'is-' + selectedHeaderColor }}" 
+    [ngClass]="{
+        'is-folded': isFolded,
+        'is-side-nav-dark' : isSideNavDark,
+        'is-expand' : isExpand
+    }"
+>
+    <app-header></app-header>
+    <app-sidenav></app-sidenav>
+    <div class="page-container">
+        <div class="main-content">
+            <router-outlet></router-outlet>
+        </div>
+        <app-footer></app-footer>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+.activity-container {
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h2 {
+      font-weight: 600;
+      font-size: 22px;
+      color: #1e40af;
+      margin-bottom: 24px;
+    }
+  }
+
+  .search-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+
+    input[nz-input] {
+      width: 240px;
+    }
+
+    button {
+      border-radius: 6px;
+    }
+  }
+
+  .activity-table {
+
+    th,
+    td {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #1e40af;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+    }
+  }
+
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .time-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    nz-form-item {
+      flex: 1;
+    }
+  }
+
+  .text-center {
+    text-align: center;
+  }
+}
